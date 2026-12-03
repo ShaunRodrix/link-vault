@@ -3,24 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Link Vault</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B5BD6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E">
+  <title>Shelf</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2214%22%20fill%3D%22%2317181C%22%2F%3E%3Cpath%20d%3D%22M4%2018%20a14%2014%200%200%201%2014%20-14%20h28%20a14%2014%200%200%201%2014%2014%20v12%20h-56%20Z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.1%22%2F%3E%3Cpath%20d%3D%22M4%2040%20h56%20v6%20a14%2014%200%200%201%20-14%2014%20H18%20A14%2014%200%200%201%204%2046%20Z%22%20fill%3D%22%23000000%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2222%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23F2EEE3%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2222%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23DE9B33%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2222%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23F2EEE3%22%20transform%3D%22rotate%2812%2042%2042%29%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2242%22%20width%3D%2238%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23F2EEE3%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2249.5%22%20width%3D%2238%22%20height%3D%221.8%22%20rx%3D%22.9%22%20fill%3D%22%235B5BD6%22%20opacity%3D%22.85%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" href="brand/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
 /* ---------- tokens ---------- */
 :root {
   --bg: #F6F6F3;
   --surface: #FFFFFF;
   --surface-2: #EDEDE8;
+  --surface-3: #E4E4DE;
   --text: #1C1C1A;
-  --text-2: #71716A;
+  --text-2: #5B5B54;
+  --text-3: #6A6A62;
   --border: #E3E3DC;
   --border-strong: #D2D2CA;
   --accent: #5B5BD6;
+  --accent-strong: #5B5BD6;
   --accent-soft: #EAEAFA;
   --accent-text: #FFFFFF;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --star: #DE9B33;
   --danger: #C0453E;
   --danger-soft: #F8E7E5;
@@ -31,11 +36,14 @@
   --bg: #15161A;
   --surface: #1D1F24;
   --surface-2: #26282F;
+  --surface-3: #2E313A;
   --text: #ECEDEE;
   --text-2: #999CA3;
+  --text-3: #8C9098;
   --border: #2B2E36;
   --border-strong: #3A3E48;
   --accent: #5B5BD6;
+  --accent-strong: #A5A7F2;
   --accent-soft: #2A2B45;
   --accent-text: #FFFFFF;
   --star: #E4A93F;
@@ -48,7 +56,7 @@
 /* ---------- base ---------- */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -87,8 +95,17 @@ kbd {
   flex-direction: column;
   gap: 14px;
   padding: 20px 14px 16px;
+  overflow: hidden;
+}
+.side-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 .brand { display: flex; align-items: baseline; gap: 8px; padding: 0 8px; white-space: nowrap; }
 .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
@@ -134,9 +151,12 @@ kbd {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-2);
+  transition: transform .15s cubic-bezier(.2,.6,.3,1), background-color .15s, color .15s;
 }
-.side-tag .n { font-size: 11.5px; opacity: 0.65; font-weight: 400; }
-.side-tag:hover { background: var(--surface-2); color: var(--text); }
+.side-tag .tag-ico { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.8; }
+.side-tag > span:first-of-type { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-tag .n { font-size: 11.5px; color: var(--text-3); font-weight: 400; }
+.side-tag:hover { background: var(--surface-2); color: var(--text); transform: translateX(2px); }
 .side-tag.active { background: var(--accent); color: var(--accent-text); }
 .side-tag.active .n { color: var(--accent-text); opacity: 0.75; }
 
@@ -285,6 +305,26 @@ kbd {
 }
 .menu button:hover { background: var(--surface-2); }
 
+/* sidebar-foot menu anchors to the full-width row, never past the viewport
+   (kebab sits at the left edge when the Backup pill is hidden) */
+.foot-row { position: relative; }
+.foot-row .menu-wrap { position: static; }
+.foot-row .menu { left: 0; right: auto; }
+
+/* card context menu (kebab) — reuses .menu item styling */
+.menu.ctx {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  z-index: 60;
+  min-width: 168px;
+}
+.ctx button { display: flex; align-items: center; gap: 9px; }
+.ctx button svg { width: 14px; height: 14px; color: var(--text-2); flex-shrink: 0; }
+.ctx button.danger { color: var(--danger); }
+.ctx button.danger svg { color: var(--danger); }
+.ctx-sep { height: 1px; background: var(--border); margin: 4px 6px; }
+
 /* chip picker (add modal) */
 .chip {
   font-size: 12px;
@@ -322,7 +362,7 @@ kbd {
 .head-count { font-size: 12.5px; color: var(--text-2); font-weight: 500; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 14px;
 }
 #grid.list { display: flex; flex-direction: column; gap: 8px; }
@@ -343,10 +383,9 @@ kbd {
 }
 .card {
   border-radius: 16px;
-  padding: 16px;
+  padding: 14px 16px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 .row {
   border-radius: 12px;
@@ -355,16 +394,33 @@ kbd {
   align-items: center;
   gap: 12px;
 }
-.card:hover, .row:hover { border-color: var(--border-strong); }
-[data-theme="light"] .card:hover, [data-theme="light"] .row:hover {
-  box-shadow: 0 1px 2px rgba(20,20,18,.05), 0 6px 16px rgba(20,20,18,.07);
+.card, .row {
+  transition: transform .18s cubic-bezier(.2,.6,.3,1), border-color .18s cubic-bezier(.2,.6,.3,1), box-shadow .18s cubic-bezier(.2,.6,.3,1), background-color .18s;
 }
+.card:hover, .row:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+[data-theme="light"] .card:hover, [data-theme="light"] .row:hover {
+  box-shadow: 0 2px 4px rgba(20,20,18,.05), 0 10px 24px rgba(20,20,18,.09);
+}
+[data-theme="dark"] .card:hover, [data-theme="dark"] .row:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+.fav-wrap img {
+  transition: transform .18s cubic-bezier(.2,.6,.3,1);
+}
+.card:hover .fav-wrap img, .row:hover .fav-wrap img { transform: scale(1.08); }
+.card:hover .card-title, .row:hover .r-title { color: var(--text); }
 
 .card-head { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
 .card-titles { flex: 1; min-width: 0; padding-top: 1px; }
 .card-title { font-size: 14px; font-weight: 600; line-height: 1.32; letter-spacing: -0.006em; }
 .card-domain { font-size: 12px; color: var(--text-2); margin-top: 3px; }
-.card-foot { display: flex; align-items: center; gap: 6px; min-height: 22px; }
+.chips-row { margin-top: 10px; }
+.card-rule { height: 1px; background: var(--border); margin-top: 11px; }
+.card-foot { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-top: 10px; }
+.card-added { font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
 .card-foot .spacer, .row .spacer { flex: 1; }
 
 .row .r-stack { flex: 1; min-width: 0; }
@@ -390,6 +446,7 @@ kbd {
   min-width: 0;
   justify-content: flex-end;
 }
+.row .r-added { font-size: 11.5px; color: var(--text-2); white-space: nowrap; flex-shrink: 0; }
 
 .acts { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 .card .icon-btn, .row .icon-btn {
@@ -403,13 +460,7 @@ kbd {
 .card .icon-btn svg, .row .icon-btn svg { width: 15px; height: 15px; }
 .card .icon-btn:hover, .row .icon-btn:hover { background: var(--surface-2); color: var(--text); }
 
-/* quiet actions — appear on hover/focus; starred star stays visible */
-.card .kebab-btn, .row .kebab-btn,
-.card .star-btn:not(.on), .row .star-btn:not(.on) { opacity: 0; transition: opacity 0.12s; }
-.card:hover .kebab-btn, .row:hover .kebab-btn,
-.card:hover .star-btn:not(.on), .row:hover .star-btn:not(.on),
-.card:focus-within .kebab-btn, .row:focus-within .kebab-btn,
-.card:focus-within .star-btn:not(.on), .row:focus-within .star-btn:not(.on) { opacity: 1; }
+/* card actions are always visible (G · structured) */
 
 .star-btn .star-svg { fill: none; color: var(--text-2); }
 .star-btn:hover .star-svg { color: var(--star); }
@@ -642,13 +693,15 @@ kbd {
   .side {
     position: static;
     height: auto;
+    overflow: visible;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
+  .side-scroll { flex: none; overflow: visible; }
   .side-nav { flex-direction: row; flex-wrap: wrap; }
   .side-tag { width: auto; }
   .side-main { padding: 20px 18px 48px; }
-  .row .r-chips { display: none; }
+  .row .r-chips, .row .r-added { display: none; }
 }
 
   </style>
@@ -657,18 +710,20 @@ kbd {
 
   <div class="shell">
     <aside class="side" id="side">
-      <div class="brand"><span class="brand-name">Link Vault</span></div>
+      <div class="brand"><span class="brand-name">Shelf</span></div>
 
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="search" placeholder="Search…  ( / )" autocomplete="off" spellcheck="false">
       </div>
 
-      <div class="side-label">Library</div>
-      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-scroll">
+        <div class="side-label">Library</div>
+        <nav class="side-nav" id="sideNav"></nav>
 
-      <div class="side-label">Tags</div>
-      <nav class="side-nav" id="sideTags"></nav>
+        <div class="side-label">Tags</div>
+        <nav class="side-nav" id="sideTags"></nav>
+      </div>
 
       <div class="side-foot">
         <div class="foot-row">
@@ -693,7 +748,9 @@ kbd {
               <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
             </button>
             <div class="menu" id="menu" hidden>
+              <button type="button" id="backupFileBtn">Backup file…</button>
               <button type="button" id="exportBtn">Export JSON</button>
+              <button type="button" id="exportCsvBtn">Export CSV</button>
               <button type="button" id="importJsonBtn">Import JSON</button>
               <button type="button" id="importCsvBtn">Import CSV</button>
             </div>
@@ -797,8 +854,10 @@ kbd {
   </dialog>
 
   <div class="toast" id="toast" hidden></div>
+  <div class="menu ctx" id="ctxMenu" hidden></div>
   <input type="file" id="fileInput" accept=".json,.csv" multiple hidden>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
   <script>
 'use strict';
 
@@ -882,6 +941,18 @@ function strHash(s) {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
   return Math.abs(h);
+}
+
+function relTime(ts) {
+  if (!ts) return '';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return '';
+  const m = Math.floor(s / 60); if (m < 60) return m + 'm ago';
+  const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
+  const d = Math.floor(h / 24); if (d < 7) return d + 'd ago';
+  const w = Math.floor(d / 7); if (w < 5) return w + 'w ago';
+  const mo = Math.floor(d / 30); if (mo < 12) return mo + 'mo ago';
+  return Math.floor(d / 365) + 'y ago';
 }
 
 function faviconHtml(url, px = 18) {
@@ -990,7 +1061,26 @@ function loadStore() {
 function saveStore() {
   localStorage.setItem(STORE_KEY, JSON.stringify(entries));
   Backup.write();
+  // native app shell: hand the union over for shelf-backup.json
+  if (window.webkit?.messageHandlers?.shelfBridge) {
+    window.webkit.messageHandlers.shelfBridge.postMessage({
+      type: 'save',
+      data: JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), entries }),
+    });
+  }
 }
+
+/* native bridge: merge the backup file the shell hands over at launch */
+window.__shelfSyncPull = b64 => {
+  try {
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder().decode(bytes));
+    if (data === null) { saveStore(); return; } // first run: push current store, create the file
+    const incoming = Array.isArray(data) ? data : (data.entries || []);
+    const { added } = mergeImported(entries, incoming);
+    if (added) { saveStore(); renderAll(); } // write back only on real merge — keeps the file-watch loop finite
+  } catch { /* corrupt or unreadable file — ignore */ }
+};
 
 const findByKey = url => entries.find(e => urlKey(e.url) === urlKey(url));
 const findById = id => entries.find(e => e.id === id);
@@ -1090,18 +1180,32 @@ const Backup = {
         this.state = p === 'granted' ? 'ok' : 'perm';
       }
     } catch { this.state = 'off'; }
+    if (this.state === 'ok') await this.pull();
     this.updatePill();
+  },
+
+  // shared-file sync: merge what the other side wrote
+  async pull() {
+    try {
+      const f = await this.handle.getFile();
+      const data = JSON.parse(await f.text());
+      const incoming = Array.isArray(data) ? data : (data.entries || []);
+      if (!incoming.length) return;
+      const { added } = mergeImported(entries, incoming);
+      if (added) saveStore();
+    } catch { /* unreadable or corrupt file — keep going */ }
   },
 
   async connect() {
     try {
       const h = await window.showSaveFilePicker({
-        suggestedName: 'linkvault-links.json',
+        suggestedName: 'shelf-backup.json',
         types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }],
       });
       this.handle = h;
       await IDB.set('backupHandle', h);
       this.state = 'ok';
+      await this.pull();
       await this.write();
       showToast(`Auto-backup on — saving to “${h.name}”`);
     } catch (e) {
@@ -1117,6 +1221,7 @@ const Backup = {
       const p = await this.handle.requestPermission({ mode: 'readwrite' });
       if (p === 'granted') {
         this.state = 'ok';
+        await this.pull();  // merge what the other side saved since we last had access
         await this.write();
       }
     } catch { /* stay in perm */ }
@@ -1188,9 +1293,32 @@ function visibleEntries() {
   });
 }
 
-function renderAll() {
+/* ================= motion ================= */
+
+const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateCardsIn() {
+  if (!window.gsap || REDUCE_MOTION) return;
+  const els = document.querySelectorAll('#grid .card, #grid .row');
+  if (!els.length) return;
+  gsap.from(els, {
+    y: 14, autoAlpha: 0, duration: 0.38, ease: 'power2.out',
+    stagger: { amount: Math.min(0.45, els.length * 0.03), from: 'start' },
+    clearProps: 'all', overwrite: true,
+  });
+}
+
+function popIn(el) {
+  if (!window.gsap || REDUCE_MOTION) return;
+  gsap.from(el, {
+    y: 10, scale: 0.985, autoAlpha: 0, duration: 0.26, ease: 'power3.out',
+    clearProps: 'all', overwrite: true,
+  });
+}
+
+function renderAll(animate = false) {
   renderSidebar();
-  renderGrid();
+  renderGrid(animate);
   const vis = visibleEntries();
   const n = entries.length;
   const vn = vis.length;
@@ -1202,6 +1330,50 @@ function renderAll() {
   else if (activeTags.size === 1) title.textContent = [...activeTags][0];
   else if (activeTags.size > 1) title.textContent = 'Filtered';
   else title.textContent = 'All links';
+}
+
+// ---- sidebar tag icons: inline Feather-style set, matched to tag names by keyword ----
+const TAG_ICON_PATHS = {
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  star: '<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
+  shapes: '<path d="M11.5 4 15 10H8z"/><rect x="4" y="14" width="6.5" height="6.5" rx="1"/><circle cx="17" cy="17.25" r="3.25"/>',
+  film: '<rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="6" y2="7"/><line x1="2" y1="17" x2="6" y2="17"/><line x1="18" y1="17" x2="22" y2="17"/><line x1="18" y1="7" x2="22" y2="7"/>',
+  box3d: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+  pentool: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+  palette: '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/><circle cx="13.5" cy="6.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.25" fill="currentColor" stroke="none"/>',
+  droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+  type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+  tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+};
+
+function tagIconSvg(name) {
+  return `<svg class="tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAG_ICON_PATHS[name]}</svg>`;
+}
+
+// compound names match anywhere; single words match word-starts ("animations" → "animation")
+const TAG_ICON_RULES = [
+  ['design reference', 'book'], ['color set', 'palette'], ['ui/ux', 'pentool'], ['ui ux', 'pentool'], ['uiux', 'pentool'],
+  ['icon', 'shapes'], ['animation', 'film'], ['motion', 'film'], ['3d', 'box3d'],
+  ['ui', 'pentool'], ['ux', 'pentool'], ['design', 'pentool'],
+  ['color', 'palette'], ['colour', 'palette'], ['palette', 'palette'], ['gradient', 'droplet'],
+  ['typograph', 'type'], ['font', 'type'],
+  ['reference', 'book'], ['docs', 'book'], ['doc', 'book'], ['reading', 'book'], ['article', 'doc'], ['blog', 'doc'],
+  ['tool', 'tool'], ['util', 'tool'], ['code', 'code'], ['dev', 'code'],
+  ['inspiration', 'zap'], ['inspo', 'zap'],
+];
+
+function iconFor(name) {
+  const low = name.toLowerCase();
+  for (const [kw, ico] of TAG_ICON_RULES) {
+    if (/[ /]/.test(kw)) { if (low.includes(kw)) return ico; }
+    else if (low.split(/[^a-z0-9]+/).some(w => w.replace(/s$/, '').startsWith(kw))) return ico;
+  }
+  return 'folder';
 }
 
 function renderSidebar() {
@@ -1220,12 +1392,12 @@ function renderSidebar() {
     (counts.get(b) - counts.get(a)) || a.localeCompare(b));
 
   document.getElementById('sideNav').innerHTML =
-    `<button class="side-tag ${(!starredOnly && !activeTags.size) ? 'active' : ''}" data-tag=""><span>All links</span><span class="n">${entries.length}</span></button>` +
-    `<button class="side-tag ${starredOnly ? 'active' : ''}" data-star="1"><span>★ Starred</span><span class="n">${starCount}</span></button>`;
+    `<button class="side-tag ${(!starredOnly && !activeTags.size) ? 'active' : ''}" data-tag="">${tagIconSvg('layers')}<span>All links</span><span class="n">${entries.length}</span></button>` +
+    `<button class="side-tag ${starredOnly ? 'active' : ''}" data-star="1">${tagIconSvg('star')}<span>Starred</span><span class="n">${starCount}</span></button>`;
 
   document.getElementById('sideTags').innerHTML = tagNames.map(t => {
     const active = [...activeTags].some(x => x.toLowerCase() === t.toLowerCase());
-    return `<button class="side-tag ${active ? 'active' : ''}" data-tag="${esc(t)}"><span>${esc(t)}</span><span class="n">${counts.get(t)}</span></button>`;
+    return `<button class="side-tag ${active ? 'active' : ''}" data-tag="${esc(t)}">${tagIconSvg(iconFor(t))}<span>${esc(t)}</span><span class="n">${counts.get(t)}</span></button>`;
   }).join('');
 }
 
@@ -1234,7 +1406,7 @@ function actButtons(e) {
     <button class="icon-btn star-btn ${e.star ? 'on' : ''}" data-act="star" data-id="${e.id}" aria-label="Star">
       <svg class="star-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
     </button>
-    <button class="icon-btn kebab-btn" data-act="detail" data-id="${e.id}" aria-label="Details">
+    <button class="icon-btn kebab-btn" data-act="menu" data-id="${e.id}" aria-label="More actions">
       <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
     </button>
   </div>`;
@@ -1246,6 +1418,7 @@ function cardHtml(e) {
   const childBtn = e.children.length
     ? `<button class="child-badge" data-act="detail" data-id="${e.id}">${e.children.length} link${e.children.length === 1 ? '' : 's'}</button>`
     : '';
+  const added = relTime(e.createdAt);
   return `<div class="card" data-id="${e.id}">
     <div class="card-head">
       ${faviconHtml(e.url, 44)}
@@ -1253,12 +1426,14 @@ function cardHtml(e) {
         <div class="card-title clamp2">${esc(e.title)}</div>
         <div class="card-domain">${esc(e.domain || hostOf(e.url))}</div>
       </div>
-      ${actButtons(e)}
     </div>
+    ${e.tags.length ? `<div class="chips-row"><div class="mini-chips">${chips}${more}</div></div>` : ''}
+    <div class="card-rule"></div>
     <div class="card-foot">
-      <div class="mini-chips">${chips}${more}</div>
+      ${added ? `<span class="card-added">Added ${esc(added)}</span>` : '<span></span>'}
       <span class="spacer"></span>
       ${childBtn}
+      ${actButtons(e)}
     </div>
   </div>`;
 }
@@ -1269,6 +1444,7 @@ function rowHtml(e) {
   const childBtn = e.children.length
     ? `<button class="child-badge" data-act="detail" data-id="${e.id}">${e.children.length} link${e.children.length === 1 ? '' : 's'}</button>`
     : '';
+  const added = relTime(e.createdAt);
   return `<div class="row" data-id="${e.id}">
     ${faviconHtml(e.url, 36)}
     <div class="r-stack">
@@ -1276,12 +1452,13 @@ function rowHtml(e) {
       <div class="r-domain">${esc(e.domain || hostOf(e.url))}</div>
     </div>
     <div class="r-chips">${chips}${more}</div>
+    ${added ? `<span class="r-added">Added ${esc(added)}</span>` : ''}
     ${childBtn}
     ${actButtons(e)}
   </div>`;
 }
 
-function renderGrid() {
+function renderGrid(animate = false) {
   const grid = document.getElementById('grid');
   const empty = document.getElementById('empty');
   const noRes = document.getElementById('noResults');
@@ -1292,6 +1469,7 @@ function renderGrid() {
   empty.hidden = anyEntries;
   noRes.hidden = !anyEntries || vis.length > 0;
   grid.hidden = !anyEntries || vis.length === 0;
+  if (animate && !grid.hidden) animateCardsIn();
 }
 
 /* ================= toast ================= */
@@ -1301,9 +1479,69 @@ function showToast(msg, ms = 2600) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.hidden = false;
+  if (window.gsap && !REDUCE_MOTION) {
+    gsap.fromTo(t, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.25, ease: 'power2.out', clearProps: 'all', overwrite: true });
+  }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
+
+/* ================= card context menu (kebab) ================= */
+
+const CTX_ICONS = {
+  open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+};
+
+const ctxMenu = document.getElementById('ctxMenu');
+let ctxEntry = null;
+
+function openCtx(btn) {
+  ctxEntry = findById(btn.closest('[data-id]')?.dataset.id);
+  if (!ctxEntry) return;
+  ctxMenu.innerHTML =
+    `<button type="button" data-m="open">${CTX_ICONS.open}Open</button>` +
+    `<button type="button" data-m="details">${CTX_ICONS.info}Details</button>` +
+    `<button type="button" data-m="copy">${CTX_ICONS.copy}Copy link</button>` +
+    `<div class="ctx-sep"></div>` +
+    `<button type="button" data-m="star">${CTX_ICONS.star}${ctxEntry.star ? 'Unstar' : 'Star'}</button>` +
+    `<button type="button" data-m="del" class="danger">${CTX_ICONS.trash}Delete</button>`;
+  ctxMenu.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const mw = ctxMenu.offsetWidth, mh = ctxMenu.offsetHeight;
+  const x = Math.max(8, Math.min(r.right - mw, window.innerWidth - mw - 8));
+  let y = r.bottom + 6;
+  if (y + mh > window.innerHeight - 8) y = r.top - mh - 6;
+  ctxMenu.style.left = x + 'px';
+  ctxMenu.style.top = y + 'px';
+}
+
+ctxMenu.addEventListener('click', e => {
+  const b = e.target.closest('[data-m]');
+  if (!b || !ctxEntry) return;
+  const m = b.dataset.m;
+  if (m === 'open') {
+    window.open(ctxEntry.url, '_blank', 'noopener');
+  } else if (m === 'details') {
+    openDetail(ctxEntry.id);
+  } else if (m === 'copy' && navigator.clipboard) {
+    navigator.clipboard.writeText(ctxEntry.url).then(() => showToast('Link copied'));
+  } else if (m === 'star') {
+    ctxEntry.star = !ctxEntry.star;
+    saveStore(); renderAll();
+    if (detailId === ctxEntry.id) renderDetail();
+  } else if (m === 'del') {
+    const id = ctxEntry.id;
+    entries = entries.filter(x => x.id !== id);
+    saveStore(); renderAll();
+    if (detailId === id) document.getElementById('detailModal').close();
+    showToast('Link deleted');
+  }
+  ctxMenu.hidden = true;
+});
 
 /* ================= add / edit modal ================= */
 
@@ -1335,6 +1573,7 @@ function openAdd(prefUrl = '') {
   syncNameHint();
   renderTagPicker();
   document.getElementById('linkModal').showModal();
+  popIn(document.getElementById('linkModal'));
   document.getElementById('fUrl').focus();
 }
 
@@ -1349,6 +1588,7 @@ function openEdit(entry) {
   syncNameHint();
   renderTagPicker();
   document.getElementById('linkModal').showModal();
+  popIn(document.getElementById('linkModal'));
 }
 
 function syncNameHint() {
@@ -1386,7 +1626,7 @@ function submitLinkForm(ev) {
       id: uid(), url, title, domain: hostOf(url), tags,
       star: false, children: [], createdAt: Date.now(),
     });
-    saveStore(); renderAll();
+    saveStore(); renderAll(true);
     showToast('Link saved');
   }
   document.getElementById('linkModal').close();
@@ -1413,6 +1653,7 @@ function openDetail(id) {
   detailId = id;
   renderDetail();
   document.getElementById('detailModal').showModal();
+  popIn(document.getElementById('detailModal'));
 }
 
 function renderDetail() {
@@ -1445,10 +1686,30 @@ function exportJson() {
     { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `linkvault-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `shelf-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   showToast('Exported JSON');
+}
+
+const csvCell = v => {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+
+function exportCsv() {
+  const rows = [['name', 'url', 'tags', 'favorite']];
+  for (const e of entries) {
+    rows.push([e.title, e.url, e.tags.join(','), e.star ? 'Y' : 'N']);
+  }
+  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `shelf-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  showToast('Exported CSV');
 }
 
 async function handleImportFiles(files) {
@@ -1471,7 +1732,7 @@ async function handleImportFiles(files) {
   }
   if (!incoming.length) { showToast('Nothing importable found'); return; }
   const { added, dupes } = mergeImported(entries, incoming);
-  saveStore(); renderAll();
+  saveStore(); renderAll(true);
   const src = [csvCount ? `${csvCount} CSV` : '', jsonCount ? `${jsonCount} JSON` : ''].filter(Boolean).join(' + ');
   showToast(`${added} added, ${dupes} duplicate${dupes === 1 ? '' : 's'} skipped (${src})`, 4000);
 }
@@ -1515,14 +1776,19 @@ function init() {
 
   loadStore();
   Backup.init();
-  renderAll();
+  renderAll(true);
+
+  // native shell: ask for the shared backup file to merge
+  if (window.webkit?.messageHandlers?.shelfBridge) {
+    window.webkit.messageHandlers.shelfBridge.postMessage({ type: 'pull' });
+  }
 
   // topbar
   document.getElementById('addBtn').addEventListener('click', () => openAdd());
   document.getElementById('emptyAddBtn').addEventListener('click', () => openAdd());
   document.getElementById('search').addEventListener('input', e => {
     searchQ = e.target.value;
-    renderGrid();
+    renderGrid(true);
   });
 
   // sidebar nav (library + tags)
@@ -1539,13 +1805,13 @@ function init() {
         if (found) activeTags.delete(found); else activeTags.add(t);
       }
     }
-    renderAll();
+    renderAll(true);
   });
 
   // sort
   document.getElementById('sortSelect').addEventListener('change', e => {
     sortMode = e.target.value;
-    renderAll();
+    renderAll(true);
   });
 
   // grid
@@ -1559,6 +1825,8 @@ function init() {
         if (en) { en.star = !en.star; saveStore(); renderAll(); if (detailId === id) renderDetail(); }
       } else if (act.dataset.act === 'detail') {
         openDetail(id);
+      } else if (act.dataset.act === 'menu') {
+        openCtx(act);
       }
       return;
     }
@@ -1579,8 +1847,11 @@ function init() {
   });
   document.addEventListener('click', e => {
     if (!menu.hidden && !e.target.closest('.menu-wrap')) closeMenu();
+    if (!ctxMenu.hidden && !e.target.closest('#ctxMenu') && !e.target.closest('.kebab-btn')) ctxMenu.hidden = true;
   });
   document.getElementById('exportBtn').addEventListener('click', () => { closeMenu(); exportJson(); });
+  document.getElementById('backupFileBtn').addEventListener('click', () => { closeMenu(); Backup.connect(); });
+  document.getElementById('exportCsvBtn').addEventListener('click', () => { closeMenu(); exportCsv(); });
   document.getElementById('importJsonBtn').addEventListener('click', async () => {
     closeMenu();
     const files = await pickFiles('.json,application/json');
@@ -1686,10 +1957,11 @@ function init() {
     }
   });
 
-  // "/" focuses search · "A" opens Add link
+  // "/" focuses search · "A" opens Add link · Esc closes card menu
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const typing = e.target.closest('input,textarea,select,[contenteditable]');
+    if (e.key === 'Escape' && !ctxMenu.hidden) ctxMenu.hidden = true;
     if (e.key === '/' && !typing) {
       e.preventDefault();
       document.getElementById('search').focus();
