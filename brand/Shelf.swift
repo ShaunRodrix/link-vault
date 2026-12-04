@@ -123,6 +123,37 @@ final class ShelfSync: NSObject, WKScriptMessageHandler {
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
 
+// Menu bar — macOS routes ⌘C/⌘V/⌘X/⌘Z/⌘A through Edit-menu actions;
+// without an Edit menu those shortcuts never reach the web view.
+let menu = NSMenu()
+
+let appItem = NSMenuItem()
+menu.addItem(appItem)
+let appMenu = NSMenu()
+appMenu.addItem(NSMenuItem(title: "Quit Shelf", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+appItem.submenu = appMenu
+
+let editItem = NSMenuItem()
+menu.addItem(editItem)
+let editMenu = NSMenu(title: "Edit")
+editMenu.addItem(NSMenuItem(title: "Undo", action: Selector(("undo:")), keyEquivalent: "z"))
+editMenu.addItem(NSMenuItem(title: "Redo", action: Selector(("redo:")), keyEquivalent: "Z"))
+editMenu.addItem(NSMenuItem.separator())
+editMenu.addItem(NSMenuItem(title: "Cut", action: Selector(("cut:")), keyEquivalent: "x"))
+editMenu.addItem(NSMenuItem(title: "Copy", action: Selector(("copy:")), keyEquivalent: "c"))
+editMenu.addItem(NSMenuItem(title: "Paste", action: Selector(("paste:")), keyEquivalent: "v"))
+editMenu.addItem(NSMenuItem(title: "Select All", action: Selector(("selectAll:")), keyEquivalent: "a"))
+editItem.submenu = editMenu
+
+let winItem = NSMenuItem()
+menu.addItem(winItem)
+let winMenu = NSMenu(title: "Window")
+winMenu.addItem(NSMenuItem(title: "Minimize", action: Selector(("performMiniaturize:")), keyEquivalent: "m"))
+winMenu.addItem(NSMenuItem(title: "Close", action: Selector(("performClose:")), keyEquivalent: "w"))
+winItem.submenu = winMenu
+
+app.mainMenu = menu
+
 let win = NSWindow(
   contentRect: NSRect(x: 0, y: 0, width: 1280, height: 860),
   styleMask: [.titled, .closable, .miniaturizable, .resizable],
