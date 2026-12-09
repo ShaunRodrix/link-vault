@@ -1080,8 +1080,8 @@ window.__shelfSyncPull = b64 => {
     const data = JSON.parse(new TextDecoder().decode(bytes));
     if (data === null) { saveStore(); return; } // first run: push current store, create the file
     const incoming = Array.isArray(data) ? data : (data.entries || []);
-    const { added } = mergeImported(entries, incoming, true);
-    if (added) { saveStore(); renderAll(); } // write back only on real merge — keeps the file-watch loop finite
+    const { added, tagsChanged } = mergeImported(entries, incoming, true);
+    if (added || tagsChanged) { saveStore(); renderAll(); } // write back on any real merge — keeps the file-watch loop finite
   } catch { /* corrupt or unreadable file — ignore */ }
 };
 
@@ -1093,7 +1093,7 @@ function isAutoTitle(entry) {
 }
 
 function mergeImported(base, incoming, replaceTags = false) {
-  let added = 0, dupes = 0;
+  let added = 0, dupes = 0, tagsChanged = 0;
   const now = Date.now();
   for (const inc of incoming) {
     inc.url = normalizeUrl(inc.url);
@@ -1120,7 +1120,14 @@ function mergeImported(base, incoming, replaceTags = false) {
     dupes++;
     if (inc.star) existing.star = true;
     if (replaceTags) {
-      if (Array.isArray(inc.tags) && inc.tags.length) existing.tags = [...inc.tags];
+      if (Array.isArray(inc.tags) && inc.tags.length) {
+        const next = [...inc.tags];
+        const cur = existing.tags.map(t => t.toLowerCase());
+        if (next.length !== cur.length || next.some(t => !cur.includes(t.toLowerCase()))) {
+          existing.tags = next;
+          tagsChanged++;
+        }
+      }
     } else {
       for (const t of inc.tags || []) {
         if (!existing.tags.some(x => x.toLowerCase() === t.toLowerCase())) existing.tags.push(t);
@@ -1135,7 +1142,7 @@ function mergeImported(base, incoming, replaceTags = false) {
       }
     }
   }
-  return { added, dupes };
+  return { added, dupes, tagsChanged };
 }
 
 /* ================= backup (File System Access + IndexedDB) ================= */
@@ -1198,8 +1205,8 @@ const Backup = {
       const data = JSON.parse(await f.text());
       const incoming = Array.isArray(data) ? data : (data.entries || []);
       if (!incoming.length) return;
-      const { added } = mergeImported(entries, incoming, true);
-      if (added) saveStore();
+      const { added, tagsChanged } = mergeImported(entries, incoming, true);
+      if (added || tagsChanged) saveStore();
     } catch { /* unreadable or corrupt file — keep going */ }
   },
 
@@ -1618,6 +1625,8 @@ function submitLinkForm(ev) {
   if (!url) { showToast('That URL doesn’t look right'); return; }
   const nameVal = document.getElementById('fName').value.trim();
   const title = nameVal || brandFromUrl(url);
+  const typedCat = document.getElementById('fNewTag').value.trim();
+  if (typedCat) pickerSelected = new Set([typedCat]); // typed but not confirmed with Enter still counts
   const tags = [...pickerSelected];
 
   if (editingId) {
