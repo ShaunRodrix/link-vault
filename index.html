@@ -724,7 +724,7 @@ kbd {
         <div class="side-label">Library</div>
         <nav class="side-nav" id="sideNav"></nav>
 
-        <div class="side-label">Tags</div>
+        <div class="side-label">Category</div>
         <nav class="side-nav" id="sideTags"></nav>
       </div>
 
@@ -808,9 +808,9 @@ kbd {
       </label>
 
       <div class="field">
-        <span>Tags</span>
+        <span>Category</span>
         <div class="chip-picker" id="fTags"></div>
-        <input type="text" id="fNewTag" placeholder="New tag… (Enter to add)" autocomplete="off" spellcheck="false">
+        <input type="text" id="fNewTag" placeholder="New category… (Enter to add)" autocomplete="off" spellcheck="false">
       </div>
 
       <div class="modal-footer">
@@ -871,8 +871,8 @@ const THEME_KEY = 'linkvault:theme';
 const VIEW_KEY = 'linkvault:view';
 
 const PRESET_TAGS = [
-  'Inspiration', 'UI/UX', 'Animation', 'Design reference', 'Design system',
-  'Colors', 'Icons', 'Type', 'Video', '3d mockups', 'theme/colour', 'claude skills',
+  'Inspiration', 'Components', 'Motion', 'Icons & Type', '3D & Mockups',
+  'Color', 'Learn', 'Tools',
 ];
 
 let entries = [];
@@ -1080,7 +1080,7 @@ window.__shelfSyncPull = b64 => {
     const data = JSON.parse(new TextDecoder().decode(bytes));
     if (data === null) { saveStore(); return; } // first run: push current store, create the file
     const incoming = Array.isArray(data) ? data : (data.entries || []);
-    const { added } = mergeImported(entries, incoming);
+    const { added } = mergeImported(entries, incoming, true);
     if (added) { saveStore(); renderAll(); } // write back only on real merge — keeps the file-watch loop finite
   } catch { /* corrupt or unreadable file — ignore */ }
 };
@@ -1092,7 +1092,7 @@ function isAutoTitle(entry) {
   return !entry.title || entry.title === brandFromUrl(entry.url);
 }
 
-function mergeImported(base, incoming) {
+function mergeImported(base, incoming, replaceTags = false) {
   let added = 0, dupes = 0;
   const now = Date.now();
   for (const inc of incoming) {
@@ -1119,8 +1119,12 @@ function mergeImported(base, incoming) {
     }
     dupes++;
     if (inc.star) existing.star = true;
-    for (const t of inc.tags || []) {
-      if (!existing.tags.some(x => x.toLowerCase() === t.toLowerCase())) existing.tags.push(t);
+    if (replaceTags) {
+      if (Array.isArray(inc.tags) && inc.tags.length) existing.tags = [...inc.tags];
+    } else {
+      for (const t of inc.tags || []) {
+        if (!existing.tags.some(x => x.toLowerCase() === t.toLowerCase())) existing.tags.push(t);
+      }
     }
     if (isAutoTitle(existing) && inc.title && !looksLikeUrl(inc.title)) existing.title = inc.title;
     for (const c of inc.children || []) {
@@ -1194,7 +1198,7 @@ const Backup = {
       const data = JSON.parse(await f.text());
       const incoming = Array.isArray(data) ? data : (data.entries || []);
       if (!incoming.length) return;
-      const { added } = mergeImported(entries, incoming);
+      const { added } = mergeImported(entries, incoming, true);
       if (added) saveStore();
     } catch { /* unreadable or corrupt file — keep going */ }
   },
@@ -1360,6 +1364,7 @@ function tagIconSvg(name) {
 
 // compound names match anywhere; single words match word-starts ("animations" → "animation")
 const TAG_ICON_RULES = [
+  ['component', 'layers'], ['learn', 'book'],
   ['design reference', 'book'], ['color set', 'palette'], ['ui/ux', 'pentool'], ['ui ux', 'pentool'], ['uiux', 'pentool'],
   ['icon', 'shapes'], ['animation', 'film'], ['motion', 'film'], ['3d', 'box3d'],
   ['ui', 'pentool'], ['ux', 'pentool'], ['design', 'pentool'],
@@ -1882,7 +1887,7 @@ function init() {
     if (!b) return;
     const t = b.dataset.pick;
     const found = [...pickerSelected].find(x => x.toLowerCase() === t.toLowerCase());
-    if (found) pickerSelected.delete(found); else pickerSelected.add(t);
+    pickerSelected = found ? new Set() : new Set([t]);
     renderTagPicker();
   });
   document.getElementById('fNewTag').addEventListener('keydown', e => {
@@ -1890,7 +1895,7 @@ function init() {
       e.preventDefault();
       const v = e.target.value.trim();
       if (v) {
-        pickerSelected.add(v);
+        pickerSelected = new Set([v]);
         e.target.value = '';
         renderTagPicker();
       }

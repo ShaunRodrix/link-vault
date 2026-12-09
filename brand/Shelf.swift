@@ -168,7 +168,7 @@ let fm = FileManager.default
 var root = Bundle.main.bundleURL.deletingLastPathComponent()
 var index = root.appendingPathComponent("index.html")
 let candidates = [
-  "/Users/shaun/Documents/FL_PROJECTS/Mystuff/index.html",
+  "/Users/shaun/Documents/SHAUNPROJECTS/Mystuff/index.html",
   root.appendingPathComponent("index.html").path,
   Bundle.main.resourceURL?.appendingPathComponent("index.html").path ?? "",
 ]
